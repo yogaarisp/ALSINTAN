@@ -178,15 +178,26 @@ body {
 
 .app-main {
   flex: 1;
+  min-width: 0;
+  width: calc(100% - var(--sidebar-width));
   margin-left: var(--sidebar-width);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .app-main.sidebar-collapsed {
   margin-left: var(--sidebar-collapsed-width, 68px);
+  width: calc(100% - var(--sidebar-collapsed-width, 68px));
+}
+
+@media (max-width: 1023px) {
+  .app-main,
+  .app-main.sidebar-collapsed {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 .app-header {
@@ -216,6 +227,7 @@ body {
 
 .app-content {
   flex: 1;
+  min-width: 0;
   width: 100%;
   max-width: var(--content-max-width);
   margin-inline: auto;
@@ -255,6 +267,8 @@ body {
 
 /* Cards */
 .card {
+  min-width: 0;
+  max-width: 100%;
   background: white;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -1740,5 +1754,16 @@ html, body, #root, .app-layout {
     width: 100%;
     justify-content: flex-end;
     flex-wrap: wrap !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1360px) {
+  .app-content {
+    padding: 20px;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 9px 8px;
+    font-size: 0.8125rem;
   }
 }

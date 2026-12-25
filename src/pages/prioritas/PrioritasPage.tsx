@@ -272,12 +272,17 @@ export default function PrioritasPage() {
                       <td data-label="Gapoktan">{item.jumlahGapoktan} unit</td>
                       <td data-label="Produksi">{item.dataPanen ? `${formatNumber(item.dataPanen)} Ton` : '-'}</td>
                       <td data-label="Komoditas">
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                          {item.komoditas.map((k) => (
-                            <span key={k} className="badge" style={{ background: '#f8fafc', color: '#334155', borderColor: '#e2e8f0' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, maxWidth: 210 }} title={item.komoditas.join(', ')}>
+                          {item.komoditas.slice(0, 3).map((k) => (
+                            <span key={k} className="badge" style={{ background: '#f8fafc', color: '#334155', borderColor: '#e2e8f0', fontSize: '0.7rem', padding: '2px 7px' }}>
                               {k}
                             </span>
                           ))}
+                          {item.komoditas.length > 3 && (
+                            <span className="badge" style={{ background: '#f1f5f9', color: '#475569', borderColor: '#cbd5e1', fontSize: '0.7rem', padding: '2px 7px' }}>
+                              +{item.komoditas.length - 3} lainnya
+                            </span>
+                          )}
                         </div>
                       </td>
                       <td data-label="Priority Score">
