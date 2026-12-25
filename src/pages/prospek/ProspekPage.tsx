@@ -470,7 +470,7 @@ export default function ProspekPage() {
                         </span>
                       </td>
                       <td data-label="Aksi" style={{ textAlign: 'right' }}>
-                        <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center', justifyContent: 'flex-end', whiteSpace: 'nowrap' }}>
+                        <div style={{ display: 'inline-flex', gap: 6, alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                           <button
                             onClick={() => setSelectedProspek(p)}
                             className="btn btn-secondary btn-sm"

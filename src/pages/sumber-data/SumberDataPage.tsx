@@ -39,7 +39,7 @@ export default function SumberDataPage() {
   const [searchText, setSearchText] = useState('')
   const [q, setQ] = useState('')
   const [page, setPage] = useState(1)
-  const [viewMode, setViewMode] = useState<'table' | 'card'>('table')
+  const [viewMode, setViewMode] = useState<'table' | 'card'>(() => (typeof window !== 'undefined' && window.innerWidth <= 900 ? 'card' : 'table'))
   const [selectedRow, setSelectedRow] = useState<unknown[] | null>(null)
   const [selectedCell, setSelectedCell] = useState<{ header: string; value: string } | null>(null)
   const [copiedCell, setCopiedCell] = useState(false)

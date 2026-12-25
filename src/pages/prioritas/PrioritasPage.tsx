@@ -144,7 +144,7 @@ export default function PrioritasPage() {
             <p className="page-subtitle">
               Urutan wilayah kecamatan yang paling direkomendasikan untuk penetrasi prospek alsintan
             </p>
-            <div style={{ marginTop: 6, display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.75rem', color: '#64748b' }}>
+            <div style={{ marginTop: 6, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 6px', fontSize: '0.75rem', color: '#64748b' }}>
               <span style={{ fontWeight: 600, color: '#334155' }}>Bobot Formula:</span>
               <span>Lahan {Math.round(currentConfig.weights.luasLahan * 100)}%</span>·
               <span>Gapoktan {Math.round(currentConfig.weights.jumlahGapoktan * 100)}%</span>·
@@ -263,8 +263,10 @@ export default function PrioritasPage() {
                         </span>
                       </td>
                       <td data-label="Kecamatan">
-                        <div style={{ fontWeight: 700, color: '#0f172a' }}>Kec. {item.kecamatan}</div>
-                        <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Kab. {item.kabupaten}</div>
+                        <div>
+                          <div style={{ fontWeight: 700, color: '#0f172a' }}>Kec. {item.kecamatan}</div>
+                          <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Kab. {item.kabupaten}</div>
+                        </div>
                       </td>
                       <td data-label="Luas Lahan" style={{ fontWeight: 500 }}>{formatHektar(item.luasLahan)}</td>
                       <td data-label="Gapoktan">{item.jumlahGapoktan} unit</td>
@@ -279,7 +281,7 @@ export default function PrioritasPage() {
                         </div>
                       </td>
                       <td data-label="Priority Score">
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 120 }}>
                           <span style={{ fontWeight: 800, fontSize: '0.9375rem' }} className={getScoreColor(item.score)}>
                             {item.score}
                           </span>
